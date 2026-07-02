@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GalaxyTravel — Космические путешествия</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ============================================================
+                   ОБНУЛЕНИЕ И БАЗА — ОБЩИЙ ФОН НА ВСЮ СТРАНИЦУ
+                   ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            /* ПЛАВНАЯ ПРОКРУТКА */
+        }
+
+        html,
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: #FFFFFF;
+        }
+
+        body {
+            background: url('images/enhanced-nova.jpg') no-repeat center top / cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================================
+                   ШАПКА (ПРОЗРАЧНАЯ, ПОВЕРХ ФОНА)
+                   ============================================================ */
+        .header {
+            padding: 18px 0;
+            background: transparent;
+            border-bottom: 1px solid rgba(206, 59, 22, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -0.3px;
+            color: #CE3B16;
+        }
+
+        .nav {
+            display: flex;
+            gap: 40px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #CE3B16;
+        }
+
+        .nav a {
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav a:hover {
+            color: #F59178;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #F59178;
+            transition: width 0.3s ease;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ============================================================
+                   ГЕРОЙ-БАННЕР
+                   ============================================================ */
+        .hero {
+            padding: 80px 0 70px;
+            text-align: center;
+            position: relative;
+            background: transparent;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1.2px;
+            margin-bottom: 18px;
+            color: #CE3B16;
+        }
+
+        .hero h1 span {
+            color: #CE3B16;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #CE3B16;
+            line-height: 1.7;
+            max-width: 640px;
+            margin: 0 auto 34px;
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 16px 52px;
+            border-radius: 60px;
+            background: #AD1D1D;
+            font-weight: 700;
+            font-size: 16px;
+            color: #F59178;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(173, 29, 29, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 48px rgba(173, 29, 29, 0.6);
+            background: #C42121;
+            color: #FFFFFF;
+        }
+
+        /* ============================================================
+                   ПОПУЛЯРНЫЕ НАПРАВЛЕНИЯ
+                   ============================================================ */
+        .section {
+            padding: 50px 0 70px;
+            background: transparent;
+        }
+
+        .section-title {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            margin-bottom: 36px;
+            color: #CE3B16;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(206, 59, 22, 0.15);
+            border-radius: 20px;
+            padding: 26px 22px 22px;
+            transition: all 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            background: rgba(0, 0, 0, 0.55);
+            border-color: rgba(206, 59, 22, 0.35);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            object-fit: cover;
+            height: 160px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #CE3B16;
+            margin-bottom: 10px;
+            letter-spacing: -0.2px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #CE3B16;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            flex: 1;
+            opacity: 0.9;
+        }
+
+        .card .btn-link {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #F59178;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+            border-bottom: 1px solid transparent;
+        }
+
+        .card .btn-link:hover {
+            color: #CE3B16;
+            border-bottom-color: #CE3B16;
+            transform: translateX(4px);
+        }
+
+        /* ============================================================
+                   ПОЧЕМУ GALAXYTRAVEL?
+                   ============================================================ */
+        .about-section {
+            padding: 60px 0 70px;
+            background: transparent;
+        }
+
+        .about-image-full {
+            width: 100%;
+            max-width: 1144px;
+            margin: 0 auto 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(206, 59, 22, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-image-full img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1144 / 490;
+            display: block;
+            object-fit: cover;
+        }
+
+        .about-content-wide {
+            max-width: 100%;
+        }
+
+        .about-content-wide h2 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            margin-bottom: 20px;
+            color: #CE3B16;
+        }
+
+        .about-content-wide p {
+            font-size: 16px;
+            color: #CE3B16;
+            line-height: 1.8;
+            max-width: 100%;
+            opacity: 0.9;
+        }
+
+        /* ============================================================
+                   КОСМОЛЁТЫ
+                   ============================================================ */
+        .ships-section {
+            padding: 50px 0 70px;
+            background: transparent;
+        }
+
+        .ships-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .ship-card {
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(206, 59, 22, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .ship-card:hover {
+            background: rgba(0, 0, 0, 0.55);
+            border-color: rgba(206, 59, 22, 0.3);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+            transform: scale(1.005);
+        }
+
+        .ship-image {
+            width: 100%;
+            height: 100%;
+            min-height: 200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ship-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .ship-card:hover .ship-image img {
+            transform: scale(1.03);
+        }
+
+        .ship-info {
+            padding: 28px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .ship-info h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #CE3B16;
+            margin-bottom: 2px;
+            letter-spacing: -0.3px;
+        }
+
+        .ship-info .ship-sub {
+            font-size: 14px;
+            font-weight: 500;
+            color: #F59178;
+            margin-bottom: 12px;
+        }
+
+        .ship-info p {
+            font-size: 14px;
+            color: #CE3B16;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        /* ============================================================
+                   ОТЗЫВЫ
+                   ============================================================ */
+        .reviews-section {
+            padding: 50px 0 70px;
+            background: transparent;
+        }
+
+        .reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .reviews-header h2 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            color: #CE3B16;
+        }
+
+        .reviews-header .btn-all {
+            display: inline-block;
+            padding: 10px 28px;
+            border-radius: 60px;
+            background: #AD1D1D;
+            font-weight: 600;
+            font-size: 14px;
+            color: #F59178;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(173, 29, 29, 0.3);
+        }
+
+        .reviews-header .btn-all:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(173, 29, 29, 0.5);
+            background: #C42121;
+            color: #FFFFFF;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .review-card {
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(206, 59, 22, 0.15);
+            border-radius: 20px;
+            padding: 24px 24px 22px;
+            transition: all 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .review-card:hover {
+            background: rgba(0, 0, 0, 0.55);
+            border-color: rgba(206, 59, 22, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        .review-stars .star {
+            color: #F59178;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .review-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .review-avatar img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .review-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #CE3B16;
+        }
+
+        .review-text {
+            font-size: 14px;
+            color: #CE3B16;
+            line-height: 1.7;
+            flex: 1;
+            opacity: 0.9;
+        }
+
+        /* ============================================================
+                   ФУТЕР
+                   ============================================================ */
+        .footer {
+            padding: 48px 0 32px;
+            border-top: 1px solid rgba(206, 59, 22, 0.08);
+            background: rgba(33, 15, 4, 0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 32px;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #CE3B16;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-col ul li {
+            font-size: 14px;
+            color: #94A3B8;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-col ul li:hover {
+            color: #F59178;
+        }
+
+        .footer-col .logo-footer {
+            font-size: 28px;
+            font-weight: 900;
+            color: #CE3B16;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            color: #94A3B8;
+            line-height: 1.6;
+        }
+
+        .footer-contact-item {
+            margin-bottom: 12px;
+        }
+
+        .footer-contact-item .phone {
+            font-size: 16px;
+            font-weight: 600;
+            color: #F1F5F9;
+            display: block;
+        }
+
+        .footer-contact-item .label {
+            font-size: 13px;
+            color: #64748B;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .footer-socials a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(206, 59, 22, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            background: rgba(206, 59, 22, 0.15);
+            border-color: #CE3B16;
+            transform: translateY(-2px);
+        }
+
+        .footer-socials a img {
+            width: 24px;
+            height: 24px;
+            display: block;
+            object-fit: contain;
+            border-radius: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(206, 59, 22, 0.08);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .footer-bottom span {
+            color: #CE3B16;
+            font-weight: 600;
+        }
+
+        /* ============================================================
+                   АДАПТАЦИЯ
+                   ============================================================ */
+        @media (max-width: 992px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .hero h1 {
+                font-size: 44px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 40px 0 30px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 16px;
+                padding: 0 10px;
+            }
+
+            .btn-primary {
+                padding: 14px 36px;
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 24px;
+                text-align: center;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .card {
+                padding: 18px 16px 16px;
+            }
+
+            .card h3 {
+                font-size: 15px;
+            }
+
+            .card p {
+                font-size: 13px;
+            }
+
+            .card img {
+                height: 120px;
+            }
+
+            .about-section {
+                padding: 40px 0 50px;
+            }
+
+            .about-content-wide h2 {
+                font-size: 24px;
+                text-align: center;
+            }
+
+            .about-content-wide p {
+                font-size: 15px;
+                text-align: center;
+            }
+
+            .about-image-full {
+                border-radius: 14px;
+                margin-bottom: 25px;
+            }
+
+            .ships-section {
+                padding: 40px 0 50px;
+            }
+
+            .ship-card {
+                grid-template-columns: 1fr;
+            }
+
+            .ship-image {
+                min-height: 180px;
+                max-height: 220px;
+            }
+
+            .ship-info {
+                padding: 20px 22px;
+            }
+
+            .ship-info h3 {
+                font-size: 19px;
+            }
+
+            .ship-info p {
+                font-size: 13px;
+            }
+
+            .reviews-section {
+                padding: 40px 0 50px;
+            }
+
+            .reviews-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .reviews-header h2 {
+                font-size: 24px;
+            }
+
+            .reviews-header .btn-all {
+                padding: 8px 20px;
+                font-size: 13px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .review-card {
+                padding: 18px 18px 16px;
+            }
+
+            .review-name {
+                font-size: 16px;
+            }
+
+            .review-text {
+                font-size: 13px;
+            }
+
+            .review-avatar {
+                width: 38px;
+                height: 38px;
+            }
+
+            .review-avatar img {
+                width: 38px;
+                height: 38px;
+            }
+
+            .review-stars .star {
+                font-size: 16px;
+            }
+
+            .footer {
+                padding: 35px 0 25px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+
+            .footer-col .logo-footer {
+                font-size: 24px;
+            }
+
+            .footer-col p {
+                font-size: 13px;
+            }
+
+            .footer-col h4 {
+                font-size: 13px;
+            }
+
+            .footer-col ul li {
+                font-size: 13px;
+            }
+
+            .footer-contact-item .phone {
+                font-size: 14px;
+            }
+
+            .footer-contact-item .label {
+                font-size: 12px;
+            }
+
+            .footer-socials a {
+                width: 38px;
+                height: 38px;
+            }
+
+            .footer-socials a img {
+                width: 22px;
+                height: 22px;
+            }
+
+            .footer-bottom {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav {
+                gap: 12px;
+                font-size: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 24px;
+                height: 24px;
+            }
+
+            .logo-wrapper {
+                gap: 6px;
+            }
+
+            .hero {
+                padding: 30px 0 25px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero p {
+                font-size: 14px;
+                padding: 0 5px;
+                margin-bottom: 20px;
+            }
+
+            .btn-primary {
+                padding: 12px 28px;
+                font-size: 13px;
+            }
+
+            .section {
+                padding: 30px 0 40px;
+            }
+
+            .section-title {
+                font-size: 20px;
+                text-align: center;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .card {
+                padding: 16px 14px 14px;
+            }
+
+            .card h3 {
+                font-size: 15px;
+            }
+
+            .card p {
+                font-size: 13px;
+            }
+
+            .card img {
+                height: 140px;
+            }
+
+            .card .btn-link {
+                font-size: 13px;
+            }
+
+            .about-section {
+                padding: 30px 0 40px;
+            }
+
+            .about-content-wide h2 {
+                font-size: 20px;
+                text-align: center;
+            }
+
+            .about-content-wide p {
+                font-size: 14px;
+                text-align: center;
+                padding: 0 5px;
+            }
+
+            .about-image-full {
+                border-radius: 10px;
+                margin-bottom: 18px;
+            }
+
+            .ships-section {
+                padding: 30px 0 40px;
+            }
+
+            .ships-grid {
+                gap: 16px;
+            }
+
+            .ship-card {
+                grid-template-columns: 1fr;
+            }
+
+            .ship-image {
+                min-height: 150px;
+                max-height: 180px;
+            }
+
+            .ship-info {
+                padding: 16px 16px 14px;
+            }
+
+            .ship-info h3 {
+                font-size: 17px;
+            }
+
+            .ship-info .ship-sub {
+                font-size: 12px;
+            }
+
+            .ship-info p {
+                font-size: 13px;
+            }
+
+            .reviews-section {
+                padding: 30px 0 40px;
+            }
+
+            .reviews-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                margin-bottom: 24px;
+            }
+
+            .reviews-header h2 {
+                font-size: 20px;
+            }
+
+            .reviews-header .btn-all {
+                padding: 6px 16px;
+                font-size: 12px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .review-card {
+                padding: 16px 14px 14px;
+            }
+
+            .review-name {
+                font-size: 15px;
+            }
+
+            .review-text {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+
+            .review-avatar {
+                width: 34px;
+                height: 34px;
+            }
+
+            .review-avatar img {
+                width: 34px;
+                height: 34px;
+            }
+
+            .review-stars .star {
+                font-size: 14px;
+            }
+
+            .review-author {
+                gap: 10px;
+            }
+
+            .footer {
+                padding: 30px 0 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            .footer-col .logo-footer {
+                font-size: 22px;
+                text-align: center;
+            }
+
+            .footer-col p {
+                font-size: 13px;
+                text-align: center;
+            }
+
+            .footer-col h4 {
+                font-size: 13px;
+                text-align: center;
+            }
+
+            .footer-col ul {
+                align-items: center;
+            }
+
+            .footer-col ul li {
+                font-size: 13px;
+            }
+
+            .footer-contact-item .phone {
+                font-size: 14px;
+            }
+
+            .footer-contact-item .label {
+                font-size: 12px;
+            }
+
+            .footer-socials {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .footer-socials a {
+                width: 36px;
+                height: 36px;
+            }
+
+            .footer-socials a img {
+                width: 18px;
+                height: 18px;
+            }
+
+            .footer-bottom {
+                font-size: 12px;
+                padding-top: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    ШАПКА
+    ============================================================ -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo-wrapper">
+                <div class="logo-icon">
+                    <img src="images/Group 18 (1).png" alt="GalaxyTravel логотип" />
+                </div>
+                <span class="logo">GalaxyTravel</span>
+            </div>
+            <nav class="nav">
+                <a href="#hero">Главная</a>
+                <a href="#tours">Туры</a>
+                <a href="#about">О нас</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#ships">Наши космолеты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    ГЕРОЙ (id="hero")
+    ============================================================ -->
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <h1>Откройте <span>вселенную</span> с нами</h1>
+            <p>
+                Эксклюзивные туры к планетам Солнечной системы.<br />
+                Комфортабельные корабли, опытные гиды и незабываемые виды.
+            </p>
+            <a href="#tours" class="btn-primary">Выбрать тур</a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ПОПУЛЯРНЫЕ НАПРАВЛЕНИЯ (id="tours")
+    ============================================================ -->
+    <section class="section" id="tours">
+        <div class="container">
+            <h2 class="section-title">Популярные направления</h2>
+
+            <div class="grid">
+
+                <div class="card">
+                    <img src="images/марс 2.jpg" alt="Марсианское путешествие" />
+                    <h3>Марсианское путешествие</h3>
+                    <p>Посещение Марс, посетить космический центр и другие объекты.</p>
+                    <a href="#" class="btn-link">Подробнее →</a>
+                </div>
+
+                <div class="card">
+                    <img src="images/непутн 4.jpg" alt="Повелитель Луны" />
+                    <h3>Повелитель Луны</h3>
+                    <p>Звёздные объекты Луны, посетить космический центр и другие объекты.</p>
+                    <a href="#" class="btn-link">Подробнее →</a>
+                </div>
+
+                <div class="card">
+                    <img src="images/меркурий.jpg" alt="Атлантический закат" />
+                    <h3>Атлантический закат</h3>
+                    <p>Хотите оказаться на самом центре Марса? Это не проблема!</p>
+                    <a href="#" class="btn-link">Подробнее →</a>
+                </div>
+
+                <div class="card">
+                    <img src="images/венера 3.jpg" alt="Повелитель колец" />
+                    <h3>Повелитель колец</h3>
+                    <p>Путешествие к кольцам Сатурна. Фотосессия среди ледяных осколков.</p>
+                    <a href="#" class="btn-link">Подробнее →</a>
+                </div>
+
+                <div class="card">
+                    <img src="images/сатурн.jpg" alt="Газовый гигант" />
+                    <h3>Газовый гигант</h3>
+                    <p>Юпитер — самая большая планета. Увидеть Большое Красное Пятно.</p>
+                    <a href="#" class="btn-link">Подробнее →</a>
+                </div>
+
+                <div class="card">
+                    <img src="images/уран звездный.jpg" alt="Повелитель ветров" />
+                    <h3>Повелитель ветров</h3>
+                    <p>Нептун — самая ветреная и дикая планета Солнечной системы.</p>
+                    <a href="#" class="btn-link">Подробнее →</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ПОЧЕМУ GALAXYTRAVEL? (id="about")
+    ============================================================ -->
+    <section class="about-section" id="about">
+        <div class="container">
+
+            <div class="about-image-full">
+                <img src="images/b1e051219f650b2140d9acea2599bf91.jpg" alt="GalaxyTravel космическое путешествие" />
+            </div>
+
+            <div class="about-content-wide">
+                <h2>Почему GalaxyTravel?</h2>
+                <p>
+                    "GalaxyTravel" – это команда астронавтов-энтузиастов, которые влюблены в космос.
+                    Мы делаем невозможное реальностью: организуем перелеты, подбираем экипировку
+                    и гарантируем мягкую посадку на любой планете. Ваше приключение начинается здесь
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+    НАШИ КОСМОЛЁТЫ (id="ships")
+    ============================================================ -->
+    <section class="ships-section" id="ships">
+        <div class="container">
+            <h2 class="section-title">Наши Космолеты</h2>
+
+            <div class="ships-grid">
+
+                <div class="ship-card">
+                    <div class="ship-image">
+                        <img src="images/космолдеть.jpg" alt="Странник Эдема" />
+                    </div>
+                    <div class="ship-info">
+                        <h3>«Странник Эдема»</h3>
+                        <div class="ship-sub">Eden Wanderer</div>
+                        <p>
+                            «Странник Эдема» создан для тех, кто ищет не просто новые планеты, а новую жизнь.
+                            Этот корабль оборудован самыми современными биосенсорами, способными улавливать
+                            малейшие признаки органики даже в самых суровых условиях.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ship-card">
+                    <div class="ship-image">
+                        <img src="images/космическия станция.jpg" alt="Громовой Феникс" />
+                    </div>
+                    <div class="ship-info">
+                        <h3>«Громовой Феникс»</h3>
+                        <div class="ship-sub">Thunder Phoenix</div>
+                        <p>
+                            Если «Странник Эдема» — это неспешная прогулка, то «Громовой Феникс» — это адреналин
+                            в чистом виде. Этот красавец с обтекаемыми формами и двигателями, режущими как
+                            раскалённый гром, способен пересечь солнечную систему за считанные часы.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ship-card">
+                    <div class="ship-image">
+                        <img src="images/космолет 2.jpg" alt="Тишина Глубины" />
+                    </div>
+                    <div class="ship-info">
+                        <h3>«Тишина Глубины»</h3>
+                        <div class="ship-sub">Silence of the Deep</div>
+                        <p>
+                            Этот корабль не кричит о себе. Он огромный, тёмный, почти невидимый для радаров
+                            и движется бесшумно, как акула в глубинах океана. «Тишина Глубины» создана для самых
+                            сложных миссий: исследование чёрных дыр, спасательные операции в поясах астероидов,
+                            длительные экспедиции к ещё не открытым звёздам.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ОТЗЫВЫ (id="reviews")
+    ============================================================ -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+
+            <div class="reviews-header">
+                <h2>Что говорят наши гости?</h2>
+                <a href="#" class="btn-all">Все отзывы →</a>
+            </div>
+
+            <div class="reviews-grid">
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <span class="star">★★★★★</span>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">
+                            <img src="images/Тайлер.jpg" alt="Михаил М." />
+                        </div>
+                        <span class="review-name">Тайлер Д.</span>
+                    </div>
+                    <div class="review-text">
+                        Это было не просто путешествие, это была перезагрузка сознания. Огромное спасибо команде GalaxyTravel за то, что показали мне Вселенную с другой стороны.
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <span class="star">★★★★★</span>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">
+                            <img src="images/Санек.jpg" alt="Александр А." />
+                        </div>
+                        <span class="review-name">Александр А.</span>
+                    </div>
+                    <div class="review-text">
+                        Планировал межзвездный вояж с семьей, переживал за адаптацию детей к смене атмосферного давления на Марсе. Зря. Менеджеры GalaxyTravel всё просчитали до секунды.
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <span class="star">★★★★★</span>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">
+                            <img src="images/Колян.jpg" alt="Василий" />
+                        </div>
+                        <span class="review-name">Василий</span>
+                    </div>
+                    <div class="review-text">
+                        Отличная логистика, всегда на связи служба поддержки. Если вы хотите получить максимум эмоций без головной боли — выбирайте профессионалов.
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <span class="star">★★★★★</span>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">
+                            <img src="images/лицо.jpg" alt="Анастасия" />
+                        </div>
+                        <span class="review-name">Анастасия</span>
+                    </div>
+                    <div class="review-text">
+                        Побывала на экскурсии «Три луны Сатурна». Это было круто! Гиды GalaxyTravel всё объяснили и даже дали специальные браслеты с адаптацией под местные сутки.
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <span class="star">★★★★★</span>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">
+                            <img src="images/яйцо.jpg" alt="Аноним" />
+                        </div>
+                        <span class="review-name">Аноним</span>
+                    </div>
+                    <div class="review-text">
+                        Впечатления от вида планетарных колец вживую невозможно передать словами. GalaxyTravel — это мостик в будущее.
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <span class="star">★★★★★</span>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">
+                            <img src="images/лицоо.jpg" alt="Аноним" />
+                        </div>
+                        <span class="review-name">Аноним</span>
+                    </div>
+                    <div class="review-text">
+                        Лучшая турфирма в галактике! Летели на Энцелад — всё прошло гладко. Трансфер, гид, отель — всё на высшем уровне.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ФУТЕР
+    ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <span class="logo-footer">GalaxyTravel</span>
+                    <p>
+                        Эксклюзивные туры к планетам<br />
+                        Солнечной системы.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Меню</h4>
+                    <ul>
+                        <li><a href="#hero">Главная</a></li>
+                        <li><a href="#tours">Туры</a></li>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                        <li><a href="#ships">Наши космолеты</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <div class="footer-contact-item">
+                        <span class="phone">+8 800 333 44 22</span>
+                        <span class="label">отдел бронирования</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span class="phone">+8 800 333 44 22</span>
+                        <span class="label">отдел заботы</span>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Telegram">
+                            <img src="images/тг.jpg" alt="Telegram" />
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <img src="images/ютую.jpg" alt="YouTube" />
+                        </a>
+                        <a href="#" aria-label="VK">
+                            <img src="images/вк.jpg" alt="VK" />
+                        </a>
+                        <a href="#" aria-label="TikTok">
+                            <img src="images/тик ток.png" alt="TikTok" />
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 <span>GalaxyTravel</span>. Все права защищены.
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>
